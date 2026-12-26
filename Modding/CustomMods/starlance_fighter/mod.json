@@ -1,0 +1,10 @@
+{
+    "id": "starlance_fighter",
+    "name": "Starlance Mk. IV",
+    "version": "1.0",
+    "author": "frijol-byte",
+    "description": {
+        "en": "Test content mod adding the Starlance Mk. IV heavy strike fighter: an original procedurally generated GLB hull with PBR maps, matched weapon/exhaust hardpoints, weapon color selection, and 6 selectable hull skins (Standard plus 5 custom liveries in the hangar Customize ship screen)."
+    },
+    "preview": "preview.png"
+}
