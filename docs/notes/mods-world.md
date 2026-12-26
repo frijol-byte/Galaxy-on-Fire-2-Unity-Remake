@@ -296,3 +296,10 @@ Notes moved from `CLAUDE.md` (its index lists every notes file). Code comments c
   `/peace` (`Cheats.MakePeace`) sets the non-hostile ones to 0 too; `/standing` and `standing(race)` (event-graphs.md,
   chat-and-commands.md) change and read them. Multiplayer: each player's own standings
   (`NetModRaceStandings`, multiplayer.md "Standings per player"). Tests `ModRacesTests`.
+- **Hollow orbit props and wreck hulks** (fork): `stations.json` `orbit.props[]` takes an optional `"collision"` field
+  (`"mesh"` [default] | `"hollow"` | `"box"` | `"none"`, `ModWorld.PropSpec.collision`). `OrbitProps` sets `landmark = true`
+  and keeps the outer `Obstacle` box for NPC steering (except `"none"`), attaching non-convex `HullCollision.Attach` for
+  `"mesh"` and `"hollow"` (`"hollow"` passes `forceHull: true` → `HullBody.alwaysMesh`, keeping exact non-convex mesh
+  collision even in `Original` ship-collision mode so ships can fly inside hollow caverns). `WreckField.SpawnHulks` also
+  attaches `HullCollision.Attach` for exact ship-wreck collision. Tests: `ModWorldTests.AnOrbitsPropCollisionModes`,
+  `HullLodNameTests.ForceHullCollidesEvenInOriginalMode`.

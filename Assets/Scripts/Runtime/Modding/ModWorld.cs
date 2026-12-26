@@ -327,12 +327,14 @@ namespace GoF2Remake.Modding
         }
 
         /// <summary>Remake (2026-11-06): a static model in an orbit: the mod's glTF 'model' at 'at' (game units), turned by 'rotation'
-        /// (Unity's Euler degrees in the orbit's Unity frame), its largest side 'size' game units.</summary>
+        /// (Unity's Euler degrees in the orbit's Unity frame), its largest side 'size' game units; 'collision' = mesh (default),
+        /// hollow (non-convex mesh kept even in Original ship collision mode), box (bounding box only) or none.</summary>
         public sealed class PropSpec
         {
             public string model;
             public Vector3 at, rotation;
             public float size = 2000f;
+            public string collision = "mesh";
         }
 
         /// <summary>Remake (2026-11-06): a secure container at 'at' (game units), its shot triggers' places ('ordered' = they go in

@@ -24,5 +24,47 @@ namespace GoF2Remake.Tests
         {
             Assert.AreEqual(lower, HullCollision.LowerLodName(name));
         }
+
+        [Test]
+        public void ForceHullCollidesEvenInOriginalMode()
+        {
+            int previousMode = GoF2Remake.Data.Settings.ShipCollision;
+            UnityEngine.GameObject go = null;
+            UnityEngine.Mesh mesh = null;
+            try
+            {
+                GoF2Remake.Data.Settings.ShipCollision = GoF2Remake.Data.SessionRules.CollisionOriginal;
+                go = new UnityEngine.GameObject("HollowCavernTest");
+                mesh = new UnityEngine.Mesh
+                {
+                    name = "cavern_rock",
+                    vertices = new[]
+                    {
+                        new UnityEngine.Vector3(0f, 0f, 0f),
+                        new UnityEngine.Vector3(10f, 0f, 0f),
+                        new UnityEngine.Vector3(0f, 10f, 0f),
+                    },
+                    triangles = new[] { 0, 1, 2 },
+                };
+                mesh.RecalculateNormals();
+                mesh.RecalculateBounds();
+                go.AddComponent<UnityEngine.MeshFilter>().sharedMesh = mesh;
+                go.AddComponent<UnityEngine.MeshRenderer>();
+                var obstacle = go.AddComponent<Obstacle>();
+                obstacle.volumes.Add(CollisionVolume.Box(UnityEngine.Vector3.zero, UnityEngine.Vector3.one * 10f));
+
+                var body = HullCollision.Attach(go, null, obstacle, false, true);
+                Assert.IsNotNull(body);
+                Assert.IsTrue(body.alwaysMesh);
+                Assert.IsTrue(body.Collides);
+                Assert.IsTrue(obstacle.UsesHull);
+            }
+            finally
+            {
+                GoF2Remake.Data.Settings.ShipCollision = previousMode;
+                if (go != null) UnityEngine.Object.DestroyImmediate(go);
+                if (mesh != null) UnityEngine.Object.DestroyImmediate(mesh);
+            }
+        }
     }
 }

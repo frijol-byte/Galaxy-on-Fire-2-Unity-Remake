@@ -133,16 +133,20 @@ namespace GoF2Remake.Modding
                 s.props = new List<PropSpec>();
                 foreach (var e in propList)
                 {
-                    if (!(e is JObject po)) throw new ModJsonException($"{where}: a prop is {{ \"model\", \"at\", \"rotation\", \"size\" }}");
+                    if (!(e is JObject po)) throw new ModJsonException($"{where}: a prop is {{ \"model\", \"at\", \"rotation\", \"size\", \"collision\" }}");
                     foreach (var p in po.Properties())
-                        if (p.Name != "model" && p.Name != "at" && p.Name != "rotation" && p.Name != "size") Report(mod, $"{where}: unknown prop field \"{p.Name}\" (ignored)");
+                        if (p.Name != "model" && p.Name != "at" && p.Name != "rotation" && p.Name != "size" && p.Name != "collision") Report(mod, $"{where}: unknown prop field \"{p.Name}\" (ignored)");
                     var model = ModJson.Str(po, "model");
                     var at = Xyz(po, "at", where);
                     if (model == null || !at.HasValue) throw new ModJsonException($"{where}: a prop needs \"model\" and \"at\": [x, y, z]");
+                    string col = (ModJson.Str(po, "collision", "mesh") ?? "mesh").ToLowerInvariant();
+                    if (col != "mesh" && col != "hollow" && col != "box" && col != "none")
+                        throw new ModJsonException($"{where}: prop \"collision\" must be \"mesh\", \"hollow\", \"box\" or \"none\"");
                     if (!mod.Source.Exists(model)) { Report(mod, $"{where}: prop model \"{model}\" isn't in the mod (left out)"); continue; }
                     if (s.props.Count >= 60) { Report(mod, $"{where}: at most 60 props an orbit (the rest left out)"); break; }
                     s.props.Add(new PropSpec { model = model, at = at.Value, rotation = Xyz(po, "rotation", where) ?? Vector3.zero,
-                                               size = Mathf.Clamp(ModJson.Float(po, "size", 2000f, StationsFile), 10f, 400000f) });
+                                               size = Mathf.Clamp(ModJson.Float(po, "size", 2000f, StationsFile), 10f, 400000f),
+                                               collision = col });
                 }
                 if (s.props.Count == 0) s.props = null;
             }
