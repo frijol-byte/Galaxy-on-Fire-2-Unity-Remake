@@ -1,0 +1,5 @@
+*.png -filter -diff -merge binary
+*.jpg -filter -diff -merge binary
+*.glb -filter -diff -merge binary
+*.ogg -filter -diff -merge binary
+*.wav -filter -diff -merge binary
