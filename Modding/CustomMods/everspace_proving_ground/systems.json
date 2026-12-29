@@ -1,0 +1,20 @@
+[
+    {
+        "id": "proving_ground",
+        "name": { "en": "Proving Ground" },
+        "race": 0,
+        "security": 1,
+        "visible": true,
+        "position": [21, 18, 86],
+        "sky": 8,
+        "gates": [4, 17],
+        "gateStation": "everspace_proving_ground:vanguard_hub",
+        "sunTexture": "textures/proving_sun.png",
+        "sunColor": [1.0, 0.88, 0.72],
+        "skybox": {
+            "nebula": "sky/proving_nebula.png",
+            "stars": 1,
+            "nebulaBrightness": 0.95
+        }
+    }
+]

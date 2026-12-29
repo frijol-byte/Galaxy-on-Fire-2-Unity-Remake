@@ -1,0 +1,19 @@
+{
+    "name": { "en": "Proving Ground" },
+    "description": {
+        "en": "Start docked at Vanguard Hub in the Proving Ground system with a fully equipped Phantom, 5M credits, Khador Drive, scanners, and Mining Drill. Planet-jump straight to The Hollow Belt to test ship-accessible hollow cavern asteroids."
+    },
+    "image": "cards/proving_ground.png",
+    "showTitle": true,
+    "startStation": "everspace_proving_ground:vanguard_hub",
+    "startShip": "10",
+    "credits": 5000000,
+    "equipment": ["21", "21", "54", "58", "70", "73", "80", "84", "85", "90"],
+    "cargo": [
+        { "item": "122", "amount": 40 }
+    ],
+    "standing": [50, 25],
+    "galaxy": "all",
+    "items": "all",
+    "ships": "all"
+}

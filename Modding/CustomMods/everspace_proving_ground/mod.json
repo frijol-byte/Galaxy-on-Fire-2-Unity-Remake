@@ -1,0 +1,10 @@
+{
+    "id": "everspace_proving_ground",
+    "name": "Everspace Proving Ground",
+    "version": "1.0",
+    "author": "frijol-byte",
+    "description": {
+        "en": "EVERSPACE-inspired testing star system linked to Eanya and Nesla, featuring five staging orbits anchored by The Hollow Belt: ship-accessible hollow cavernous asteroids (4.2 km Titan Hollow, 3.1 km Borehole Monolith, 2.5 km Shattered Arch) with glowing portal beacons, interior crystals, hidden cloaked containers, and an in-cavern Secure Vault puzzle."
+    },
+    "preview": "preview.png"
+}

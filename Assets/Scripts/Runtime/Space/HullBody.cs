@@ -22,13 +22,16 @@ namespace GoF2Remake.Flight
         /// Mixed (Settings.ShipCollision, a session rule) its hull takes no part (Collides), so shots hit it on the original's
         /// hit cube and the player meets another player's ship on its collision sphere again.</summary>
         [System.NonSerialized] public bool flyableShip;
+        /// <summary>Explicitly hollow/cavern props that must keep non-convex mesh collision even in Original ship-collision mode
+        /// so a solid outer bounding box never blocks entry.</summary>
+        [System.NonSerialized] public bool alwaysMesh;
 
         /// <summary>Its colliders exist and take part (the model shown).</summary>
         public bool Active => isActiveAndEnabled && colliders.Count > 0;
 
-        /// <summary>Shots and the player's ship meet this hull: active, and taken by the ship collision mode (Exact: every
-        /// hull; Mixed: not a flyable ship's; Original: none, HullCollision.Takes).</summary>
-        public bool Collides { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)] get => Active && HullCollision.Takes(flyableShip); }
+        /// <summary>Shots and the player's ship meet this hull: active, and either forced mesh or taken by the ship collision mode
+        /// (Exact: every hull; Mixed: not a flyable ship's; Original: none, HullCollision.Takes).</summary>
+        public bool Collides { [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)] get => Active && (alwaysMesh || HullCollision.Takes(flyableShip)); }
 
         void OnDestroy()
         {

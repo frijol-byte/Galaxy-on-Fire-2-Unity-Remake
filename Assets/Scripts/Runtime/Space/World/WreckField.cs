@@ -64,6 +64,7 @@ namespace GoF2Remake.World
                 var o = go.AddComponent<Obstacle>();
                 o.rotates = true;   // (the box in the hull's own frame: Obstacle turns the point back by its rotation)
                 o.volumes.Add(CollisionVolume.Box(b.center, b.extents));
+                HullCollision.Attach(go, null, o);
                 made++;
             }
             if (made == 0) Object.Destroy(root);

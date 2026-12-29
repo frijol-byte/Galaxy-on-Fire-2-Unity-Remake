@@ -758,6 +758,29 @@ namespace GoF2Remake.Tests
         [Test] public void APropNeedsAModelAndAPlace() => StringAssert.Contains("a prop needs \"model\" and \"at\"", WorldError("stations.json", "[ { 'override': 1, 'orbit': { 'props': [ { 'model': 'x.glb' } ] } } ]"));
 
         [Test]
+        public void AnOrbitsPropCollisionModes()
+        {
+            string dir = WriteMod("w", "t_world", "1.0", "", ("stations.json",
+                "[ { 'override': 78, 'orbit': { 'props': [ " +
+                "{ 'model': 'a.glb', 'at': [0, 0, 0] }, " +
+                "{ 'model': 'a.glb', 'at': [1, 0, 0], 'collision': 'HOLLOW' }, " +
+                "{ 'model': 'a.glb', 'at': [2, 0, 0], 'collision': 'box' }, " +
+                "{ 'model': 'a.glb', 'at': [3, 0, 0], 'collision': 'none' } ] } } ]"));
+            WriteFile(dir, "a.glb", Dummy);
+            ScanAndEnable("t_world");
+            Database.Load();
+            var o = ModWorld.OrbitOf(78);
+            Assert.AreEqual(4, o.props.Count);
+            Assert.AreEqual("mesh", o.props[0].collision);
+            Assert.AreEqual("hollow", o.props[1].collision);
+            Assert.AreEqual("box", o.props[2].collision);
+            Assert.AreEqual("none", o.props[3].collision);
+            Assert.IsEmpty(AllMessages(Installed("t_world")));
+            StringAssert.Contains("prop \"collision\" must be \"mesh\", \"hollow\", \"box\" or \"none\"",
+                WorldError("stations.json", "[ { 'override': 1, 'orbit': { 'props': [ { 'model': 'x.glb', 'at': [0, 0, 0], 'collision': 'sphere' } ] } } ]"));
+        }
+
+        [Test]
         public void AnOrbitsAcidPouches()
         {
             WriteMod("w", "t_world", "1.0", "", ("stations.json", "[ { 'override': 78, 'orbit': { 'acidSacks': [ [1, 2, 3], [4] ] } } ]"));

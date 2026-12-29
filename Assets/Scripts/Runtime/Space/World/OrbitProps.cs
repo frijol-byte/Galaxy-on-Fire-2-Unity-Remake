@@ -27,10 +27,17 @@ namespace GoF2Remake.World
                                                              p.size * OrbitLayout.MetersPerUnit, root.transform);
                 if (go == null) continue;
                 go.name = "Prop";
-                var b = Modding.ModCrates.LocalBounds(go);
-                var o = go.AddComponent<Obstacle>();
-                o.rotates = true;
-                o.volumes.Add(CollisionVolume.Box(b.center, b.extents));
+                string col = p.collision ?? "mesh";
+                if (col != "none")
+                {
+                    var b = Modding.ModCrates.LocalBounds(go);
+                    var o = go.AddComponent<Obstacle>();
+                    o.landmark = true;
+                    o.rotates = true;
+                    o.volumes.Add(CollisionVolume.Box(b.center, b.extents));
+                    if (col == "hollow") HullCollision.Attach(go, null, o, false, true);
+                    else if (col == "mesh") HullCollision.Attach(go, null, o);
+                }
                 made++;
             }
             if (made == 0 && root != null) Object.Destroy(root);

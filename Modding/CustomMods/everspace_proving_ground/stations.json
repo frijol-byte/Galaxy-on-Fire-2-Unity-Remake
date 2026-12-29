@@ -1,0 +1,365 @@
+[
+    {
+        "id": "vanguard_hub",
+        "system": "everspace_proving_ground:proving_ground",
+        "name": { "en": "Vanguard Hub" },
+        "subtitle": { "en": "Testing Hub & Gate" },
+        "description": {
+            "en": "Central staging station for the Everspace Proving Ground. Linked via jumpgates to Eanya and Nesla, with an open Shattered Arch rock formation off the undock lane."
+        },
+        "techLevel": 10,
+        "planet": 12,
+        "looksLike": 40,
+        "interior": "terran",
+        "mapPlace": { "angle": 30, "distance": 16000 },
+        "orbit": {
+            "jumpgatePosition": [-55000, 5000, 65000],
+            "props": [
+                { "model": "models/cavern_arch.glb", "at": [48000, 3000, 62000], "rotation": [0, 0, 0], "size": 46000, "collision": "hollow" }
+            ],
+            "propMaterials": [
+                {
+                    "material": "cavern_rock",
+                    "diffuse": "textures/rock_diffuse.png",
+                    "normal": "textures/rock_normal.png",
+                    "metallicSmoothness": "textures/rock_metallic.png",
+                    "smoothness": 1.0,
+                    "tiling": 4.0,
+                    "color": [0.82, 0.84, 0.88]
+                },
+                {
+                    "material": "cavern_crystal_cyan",
+                    "color": [0.16, 0.72, 0.94],
+                    "metallic": 0.25,
+                    "smoothness": 0.90,
+                    "emissionColor": [0.22, 0.88, 1.0],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "cavern_crystal_amber",
+                    "color": [0.95, 0.60, 0.16],
+                    "metallic": 0.35,
+                    "smoothness": 0.88,
+                    "emissionColor": [1.0, 0.66, 0.16],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "portal_guide_glow",
+                    "additive": true,
+                    "ignoreVertexColors": true,
+                    "emission": "textures/portal_ring.png",
+                    "emissionColor": [0.28, 0.88, 1.0],
+                    "emissionIntensity": 2.2,
+                    "scroll": [0.15, 0.0]
+                }
+            ]
+        }
+    },
+    {
+        "id": "hollow_belt",
+        "system": "everspace_proving_ground:proving_ground",
+        "name": { "en": "The Hollow Belt" },
+        "subtitle": { "en": "Cavernous Asteroids Test" },
+        "description": {
+            "en": "Dense asteroid testbed anchored by The Titan Hollow (4.2 km), Borehole Monolith (3.1 km), and three Shattered Arch formations. All cavern rocks use non-convex hollow mesh collision so fighters can fly freely through tunnels, breach chambers, and shoot interior puzzle triggers."
+        },
+        "techLevel": 8,
+        "planet": 6,
+        "looksLike": 41,
+        "planetTexture": "textures/hollow_planet.png",
+        "mapTexture": "textures/hollow_map.png",
+        "mapRing": true,
+        "mapPlace": { "angle": 115, "distance": 24000 },
+        "orbit": {
+            "station": false,
+            "jumpgate": false,
+            "arrival": [0, 6000, -72000],
+            "ambient": [0.22, 0.25, 0.30],
+            "fog": { "color": [0.06, 0.11, 0.17], "end": 260000 },
+            "sun": [140, 28],
+            "props": [
+                { "model": "models/cavern_titan.glb", "at": [0, 0, 0], "rotation": [0, 0, 0], "size": 84000, "collision": "hollow" },
+                { "model": "models/cavern_bore.glb", "at": [-78000, 14000, 42000], "rotation": [0, 0, 0], "size": 62000, "collision": "hollow" },
+                { "model": "models/cavern_arch.glb", "at": [76000, -10000, 38000], "rotation": [0, 0, 0], "size": 50000, "collision": "hollow" },
+                { "model": "models/cavern_arch.glb", "at": [-52000, -16000, -44000], "rotation": [12, 48, -8], "size": 36000, "collision": "hollow" },
+                { "model": "models/cavern_arch.glb", "at": [54000, 18000, -48000], "rotation": [-10, -35, 14], "size": 34000, "collision": "hollow" }
+            ],
+            "propMaterials": [
+                {
+                    "material": "cavern_rock",
+                    "diffuse": "textures/rock_diffuse.png",
+                    "normal": "textures/rock_normal.png",
+                    "metallicSmoothness": "textures/rock_metallic.png",
+                    "smoothness": 1.0,
+                    "tiling": 4.0,
+                    "color": [0.82, 0.84, 0.88]
+                },
+                {
+                    "material": "cavern_crystal_cyan",
+                    "color": [0.16, 0.72, 0.94],
+                    "metallic": 0.25,
+                    "smoothness": 0.90,
+                    "emissionColor": [0.22, 0.88, 1.0],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "cavern_crystal_amber",
+                    "color": [0.95, 0.60, 0.16],
+                    "metallic": 0.35,
+                    "smoothness": 0.88,
+                    "emissionColor": [1.0, 0.66, 0.16],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "portal_guide_glow",
+                    "additive": true,
+                    "ignoreVertexColors": true,
+                    "emission": "textures/portal_ring.png",
+                    "emissionColor": [0.28, 0.88, 1.0],
+                    "emissionIntensity": 2.2,
+                    "scroll": [0.15, 0.0]
+                }
+            ],
+            "containers": {
+                "count": 10,
+                "centre": [0, 0, 20000],
+                "spread": 140000,
+                "bulletproof": 0.4,
+                "cloaked": [
+                    [-78000, 14000, 42000],
+                    [76000, -10000, 38000]
+                ],
+                "secure": [
+                    {
+                        "at": [0, -1500, 0],
+                        "triggers": [
+                            [-10500, 3500, 0],
+                            [10500, 3500, 0],
+                            [0, 7500, 9000]
+                        ]
+                    }
+                ],
+                "loot": [
+                    { "item": 163, "amount": 6 },
+                    { "item": 165, "amount": 3 },
+                    { "item": 217, "amount": 5 }
+                ]
+            },
+            "asteroids": {
+                "count": 100,
+                "centre": [0, 0, 15000],
+                "spread": 210000,
+                "type": "rock",
+                "ores": [
+                    154,
+                    155,
+                    157,
+                    { "item": 163, "chance": 3 },
+                    { "item": 217, "chance": 2 }
+                ]
+            },
+            "wrecks": {
+                "count": 8,
+                "centre": [42000, 4000, -44000],
+                "spread": 45000
+            }
+        }
+    },
+    {
+        "id": "salvage_yard",
+        "system": "everspace_proving_ground:proving_ground",
+        "name": { "en": "Derelict Graveyard" },
+        "subtitle": { "en": "Wreck Salvage Staging" },
+        "description": {
+            "en": "Staging orbit reserved for enterable ruined ships and salvageable capital wrecks. Already populated with dense salvage crates and containers."
+        },
+        "techLevel": 5,
+        "planet": 14,
+        "looksLike": 41,
+        "mapPlace": { "angle": 195, "distance": 30000 },
+        "orbit": {
+            "station": false,
+            "jumpgate": false,
+            "arrival": [0, 4000, -58000],
+            "wrecks": { "count": 20, "centre": [0, 0, 0], "spread": 75000 },
+            "containers": { "count": 8, "centre": [0, 0, 0], "spread": 70000, "bulletproof": 0.35 },
+            "props": [
+                { "model": "models/cavern_arch.glb", "at": [-64000, -8000, 28000], "rotation": [8, 22, -6], "size": 42000, "collision": "hollow" }
+            ],
+            "propMaterials": [
+                {
+                    "material": "cavern_rock",
+                    "diffuse": "textures/rock_diffuse.png",
+                    "normal": "textures/rock_normal.png",
+                    "metallicSmoothness": "textures/rock_metallic.png",
+                    "smoothness": 1.0,
+                    "tiling": 4.0,
+                    "color": [0.82, 0.84, 0.88]
+                },
+                {
+                    "material": "cavern_crystal_cyan",
+                    "color": [0.16, 0.72, 0.94],
+                    "metallic": 0.25,
+                    "smoothness": 0.90,
+                    "emissionColor": [0.22, 0.88, 1.0],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "cavern_crystal_amber",
+                    "color": [0.95, 0.60, 0.16],
+                    "metallic": 0.35,
+                    "smoothness": 0.88,
+                    "emissionColor": [1.0, 0.66, 0.16],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "portal_guide_glow",
+                    "additive": true,
+                    "ignoreVertexColors": true,
+                    "emission": "textures/portal_ring.png",
+                    "emissionColor": [0.28, 0.88, 1.0],
+                    "emissionIntensity": 2.2,
+                    "scroll": [0.15, 0.0]
+                }
+            ]
+        }
+    },
+    {
+        "id": "corsair_hold",
+        "system": "everspace_proving_ground:proving_ground",
+        "name": { "en": "Corsair Bastion" },
+        "subtitle": { "en": "Pirate Base Staging" },
+        "description": {
+            "en": "Staging orbit for fortified pirate outposts, laser turrets, and asteroid-bunker raids. Currently operates as a live pirate-held station siege."
+        },
+        "techLevel": 6,
+        "planet": 10,
+        "looksLike": 41,
+        "mapPlace": { "angle": 270, "distance": 34000 },
+        "orbit": {
+            "pirateHeld": true,
+            "props": [
+                { "model": "models/cavern_bore.glb", "at": [-68000, 8000, 26000], "rotation": [0, 35, 0], "size": 52000, "collision": "hollow" }
+            ],
+            "propMaterials": [
+                {
+                    "material": "cavern_rock",
+                    "diffuse": "textures/rock_diffuse.png",
+                    "normal": "textures/rock_normal.png",
+                    "metallicSmoothness": "textures/rock_metallic.png",
+                    "smoothness": 1.0,
+                    "tiling": 4.0,
+                    "color": [0.82, 0.84, 0.88]
+                },
+                {
+                    "material": "cavern_crystal_cyan",
+                    "color": [0.16, 0.72, 0.94],
+                    "metallic": 0.25,
+                    "smoothness": 0.90,
+                    "emissionColor": [0.22, 0.88, 1.0],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "cavern_crystal_amber",
+                    "color": [0.95, 0.60, 0.16],
+                    "metallic": 0.35,
+                    "smoothness": 0.88,
+                    "emissionColor": [1.0, 0.66, 0.16],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "portal_guide_glow",
+                    "additive": true,
+                    "ignoreVertexColors": true,
+                    "emission": "textures/portal_ring.png",
+                    "emissionColor": [0.28, 0.88, 1.0],
+                    "emissionIntensity": 2.2,
+                    "scroll": [0.15, 0.0]
+                }
+            ]
+        }
+    },
+    {
+        "id": "foundry_dock",
+        "system": "everspace_proving_ground:proving_ground",
+        "name": { "en": "Automated Foundry" },
+        "subtitle": { "en": "Shipyard Staging" },
+        "description": {
+            "en": "Staging orbit for automated shipyards and active orbital traffic lanes. Features dual spline traffic loops circling the dockyard beside a flanking asteroid arch."
+        },
+        "techLevel": 10,
+        "planet": 18,
+        "looksLike": 40,
+        "interior": "terran",
+        "mapPlace": { "angle": 335, "distance": 22000 },
+        "orbit": {
+            "lanes": [
+                {
+                    "points": [
+                        [36000, 4000, 0],
+                        [24000, 6000, 30000],
+                        [-24000, 2000, 30000],
+                        [-36000, -3000, 0],
+                        [-24000, -5000, -30000],
+                        [24000, -1000, -30000]
+                    ],
+                    "count": 8,
+                    "speed": 90,
+                    "loop": true,
+                    "twoLanes": true
+                },
+                {
+                    "points": [
+                        [0, 18000, 42000],
+                        [44000, 12000, 0],
+                        [0, -14000, -42000],
+                        [-44000, -8000, 0]
+                    ],
+                    "count": 6,
+                    "speed": 110,
+                    "loop": true,
+                    "twoLanes": false
+                }
+            ],
+            "props": [
+                { "model": "models/cavern_arch.glb", "at": [64000, -6000, 24000], "rotation": [0, -28, 0], "size": 44000, "collision": "hollow" }
+            ],
+            "propMaterials": [
+                {
+                    "material": "cavern_rock",
+                    "diffuse": "textures/rock_diffuse.png",
+                    "normal": "textures/rock_normal.png",
+                    "metallicSmoothness": "textures/rock_metallic.png",
+                    "smoothness": 1.0,
+                    "tiling": 4.0,
+                    "color": [0.82, 0.84, 0.88]
+                },
+                {
+                    "material": "cavern_crystal_cyan",
+                    "color": [0.16, 0.72, 0.94],
+                    "metallic": 0.25,
+                    "smoothness": 0.90,
+                    "emissionColor": [0.22, 0.88, 1.0],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "cavern_crystal_amber",
+                    "color": [0.95, 0.60, 0.16],
+                    "metallic": 0.35,
+                    "smoothness": 0.88,
+                    "emissionColor": [1.0, 0.66, 0.16],
+                    "emissionIntensity": 2.5
+                },
+                {
+                    "material": "portal_guide_glow",
+                    "additive": true,
+                    "ignoreVertexColors": true,
+                    "emission": "textures/portal_ring.png",
+                    "emissionColor": [0.28, 0.88, 1.0],
+                    "emissionIntensity": 2.2,
+                    "scroll": [0.15, 0.0]
+                }
+            ]
+        }
+    }
+]
